@@ -4,7 +4,8 @@ TODO:
 * Mention htmlize is another dependency.
 * Mystery issue with wait-connection function.
 * Run All!
-* Issue with cwd of running notebooks (currently in labmode dir)
+* Issue with cwd of running notebooks
 * (Related) Figure out path to labmode.py properly.
 * Use emacs variable for browser.
-* Get parambokeh working properly.
+
+'Kap' GIF optimized with https://ezgif.com/optimize
