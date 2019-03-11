@@ -8,4 +8,4 @@ TODO:
 * (Related) Figure out path to labmode.py properly.
 * Use emacs variable for browser.
 
-'Kap' GIF optimized with https://ezgif.com/optimize
+'Kap' (https://github.com/wulkano/kap?ref=producthunt) GIF optimized with https://ezgif.com/optimize
