@@ -25,7 +25,7 @@ Here all code below the prompt line is part of that code cell until a markdown c
 """ #:md:
 ```
 
-A markdown cell is an unintended triple quoted string where the triple quotes start on a new line. The top triple must have no trailing content while the bottom boundary needs to be followed by the comment `#:md:` (after a single space) and no other trailing characters.
+A markdown cell is an unindented triple quoted string where the triple quotes start on a new line. The top triple must have no trailing content while the bottom boundary needs to be followed by the comment `#:md:` (after a single space) and no other trailing characters.
 
 Triple quoted strings are *not* NEI markdown cells (making them normal Python triple quoted strings) unless the bottom boundary has the `#:md:` marker. A markdown cell is defined by these annotated lines by looking backwards for the first top `"""` boundary (again, on a newline with no trailing content).
 
