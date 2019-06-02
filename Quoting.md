@@ -35,7 +35,7 @@ This scheme is sufficient for most notebooks but the mapping from JSON ipynb to 
 
 ## Escaping quotes
 
-* **SUMMARY**: * Triple quotes in a markdown block are escaped in NEI when viewed in the editor buffer. The only transformation NEI will apply to existing ipynb files are to any escaped triple quotes (i.e \\\"\\\"\\\" present in markdown cells) which always will be unescaped. The rendered markdown display is unaffected by this change.
+**SUMMARY**: * Triple quotes in a markdown block are escaped in NEI when viewed in the editor buffer. The only transformation NEI will apply to existing ipynb files are to any escaped triple quotes (i.e \\\"\\\"\\\" present in markdown cells) which always will be unescaped. The rendered markdown display is unaffected by this change. *
 
 The three goals above are generally satisfiable except for one caveat relating to point 3: any triple quotes within markdown cells are escaped by NEI in the editor buffer and unescaped upon save.
 
