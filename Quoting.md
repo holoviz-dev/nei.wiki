@@ -39,8 +39,20 @@ This scheme is sufficient for most notebooks but the mapping from JSON ipynb to 
 
 ### Details and rationale
 
-This approach places no restrictions on what strings you can use inside markdown cells as long as you don't use triple full-width double quotes. These characters are [fairly specialized and rarely used](https://en.wikipedia.org/wiki/Halfwidth_and_fullwidth_forms_(Unicode_block)) and the semantics of both the normal and full-width double quote are the same. The only time you are likely to ever see a diff in an ipynb file due to this conversion is if you copy/paste from the editor buffer into a notebook cell in classic notebook/jupyterlab and then save the file. In this case, the triple full width double quotes will (fairly harmlessly) be converted into normal double quotes upon save.
+This approach places no restrictions on what strings you can use inside markdown cells as long as you don't use triple full-width double quotes. These characters are [fairly specialized and rarely used](https://en.wikipedia.org/wiki/Halfwidth_and_fullwidth_forms_(Unicode_block)) and the semantics of both the normal and full-width double quote are the same. The only time you are likely to ever see a diff in an ipynb file due to this conversion is if you copy/paste from the editor buffer into a notebook cell in classic notebook/jupyterlab and then save the file. In this case, the triple full width double quotes will (harmlessly) be converted into normal double quotes upon save.
 
 
 ## NEI annotations inside markdown/code cells
+
+Given the application of the quoting scheme described above, a markdown cell can contain any syntax at all. It is therefore possible to document (and nest) NEI syntax in a markdown cell without worry about issues parsing the file.
+
+Code cells however follow a different rule as they can contain any Python in the same way that NEI itself is expressed as Python. This means if NEI syntax appears in a code cell (where it won't have any effect on the code result due to the choice of syntax), this nesting will not be represented when the contents of that code cell are presented in the editor.
+
+In other words, while NEI syntax can be nested in markdown cells it is flattened if present in a code cell (e.g if you copy/paste from a NEI buffer into a code cell in the classic notebook environment). In this situation, if you open such a notebook in NEI and save it to disk, you will see a diff as the annotations in the code cell will be transformed into cell boundaries.
+
+This isn't a problem for working with notebooks in the wild as these boundary annotations are very unlikely to be encountered unless NEI already in use. This is something to be aware of if you are copy/pasting from a NEI buffer into other notebook environments.
+
+**Offer function to copy from buffer while stripping annotations?**
+ 
+
 
