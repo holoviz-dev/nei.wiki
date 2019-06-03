@@ -39,7 +39,7 @@ This scheme is sufficient for most notebooks but the mapping from JSON ipynb to 
 
 ### Details and rationale
 
-This approach places no restrictions on what strings you can use inside markdown cells as long as you don't use triple full-width double quotes. These characters are [fairly specialized and rarely used](https://en.wikipedia.org/wiki/Halfwidth_and_fullwidth_forms_(Unicode_block)) and the semantics of both the normal and full-width double quote are the same. The only time you are likely to ever see a diff due to this conversion is if you copy/paste from the editor buffer into a notebook cell in classic notebook/jupyterlab and save the file. In this case, the triple full width double quotes will (fairly harmlessly) be converted into normal double quotes upon save.
+This approach places no restrictions on what strings you can use inside markdown cells as long as you don't use triple full-width double quotes. These characters are [fairly specialized and rarely used](https://en.wikipedia.org/wiki/Halfwidth_and_fullwidth_forms_(Unicode_block)) and the semantics of both the normal and full-width double quote are the same. The only time you are likely to ever see a diff in an ipynb file due to this conversion is if you copy/paste from the editor buffer into a notebook cell in classic notebook/jupyterlab and then save the file. In this case, the triple full width double quotes will (fairly harmlessly) be converted into normal double quotes upon save.
 
 
 ## NEI annotations inside markdown/code cells
