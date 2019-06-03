@@ -53,6 +53,48 @@ In other words, while NEI syntax can be nested in markdown cells it is flattened
 This isn't a problem for working with notebooks in the wild as these boundary annotations are very unlikely to be encountered unless NEI already in use. This is something to be aware of if you are copy/pasting from a NEI buffer into other notebook environments.
 
 **Offer function to copy from buffer while stripping annotations?**
+
+## Dead code regions
+
+Unlike regular notebooks which only have markdown and code cells, NEI buffers actually have *three* types of content: markdown cells, Python inside code cells and Python outside of code cells.
+
+For instance a Python file without any prompt of the form `# In[ ]` has not started a code cell at any point. If there is no markdown boundary annotations either, this means typical Python files correspond to empty notebooks.
+
+There are two types of region which represent Python code outside of code cells (and which therefore do not appear in notebooks):
+
+1. Python code before the first code cell annotation `# In[ ]`.
+2. Python code after a markdown cell terminates but before either another markdown cell or a code prompt annotation. E.g:
+
+```
+"""
+<Markdown>
+"""
+
+<Python code not in a code cell>
+
+"""
+<More markdown>
+"""
+```
+
+or
+
+```
+"""
+<Markdown>
+"""
+
+<Python code not in a code cell>
+
+# In[ ]
+<Python code in a code cell>
+```
+
+Neither of these conditions will occur when loading an ipynb file but when typing in a buffer, it is easy to end up with this type of code. In some situations these areas can be useful (e.g as a scratch space or for documenting a notebook in a way that doesn't appear in the notebook itself, e.g to add shebang lines, elisp settings etc to the top of the file).
+
+Due to this type of region that doesn't appear in the notebook save, it is recommended that you check either the HTML view with nbconvert or simply keep an eye on the rendered view of the notebook in the browser.
+
+**Offer policies here when saving? Ignore, warn, disallow?**
  
 
 
