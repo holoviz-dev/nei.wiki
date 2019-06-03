@@ -35,17 +35,12 @@ This scheme is sufficient for most notebooks but the mapping from JSON ipynb to 
 
 ## Escaping quotes
 
-**SUMMARY**: Triple quotes in a markdown block are escaped in NEI when viewed in the editor buffer to ensure valid Python syntax. The only transformation NEI will apply to existing ipynb files are to any escaped triple quotes (i.e \\\"\\\"\\\" present in markdown cells) which will be unescaped upon save. The rendered markdown display is unaffected by this change.
-
-The three goals above are generally satisfiable except for one caveat relating to point 3: any triple quotes within markdown cells are escaped by NEI in the editor buffer and unescaped upon save.
+**SUMMARY**: Triple quotes in a markdown block are escaped in NEI when viewed in the editor buffer by converting triple double quotes (i.e `"""`) to [full width double quotes](https://www.fileformat.info/info/unicode/char/ff02/index.htm) (i.e `＂＂＂`). These are only visible in the editor buffer and not in the markdown rendering or in the saved ipynb file (they are converted back to regular triple quotes before saving). You can also escape triple quotes in the normal way (i.e using `\"\"\"`) if required in the editor buffer.
 
 ### Details and rationale
 
-In particular, if the string """ appears in a markdown cell, it is escaped when viewed in the editor buffer as \\\"\\\"\\\" to ensure the cell is valid Python syntax (you don't want to end the triple quoted string due to something it contains). Normal rendering of markdown shows this escaped string as """ (i.e """ and \\\"\\\"\\\" render identically in Markdown) and NEI unescapes this change upon saving ipynb, satisfying all three criteria above, even if triple quoted strings (""") appear in markdown cells.
+This approach places no restrictions on what strings you can use inside markdown cells as long as you don't use triple full-width double quotes. These characters are [fairly specialized and rarely used](https://en.wikipedia.org/wiki/Halfwidth_and_fullwidth_forms_(Unicode_block)) and the semantics of both the normal and full-width double quote are the same. The only time you are likely to ever see a diff due to this conversion is if you copy/paste from the editor buffer into a notebook cell in classic notebook/jupyterlab and save the file. In this case, the triple full width double quotes will (fairly harmlessly) be converted into normal double quotes upon save.
 
-However it unescapes *all* instances of \\\"\\\"\\\" back to """ and there is no way to tell which of these strings were escaped by NEI and which of these strings were part of the original source. This means that if you open an ipynb file with markdown cells originally containing the string \\\"\\\"\\\" in NEI and immediately save, you will see a diff where the slashes are removed (these escaped strings are replaced with """).
-
-Although goal 3 is violated in this specific circumstance, it is not a problem in practice because 1) markdown renders \\\"\\\"\\\" and """ identically so there is no reason to use the former when the latter is more natural and shorter 2) the third goal is less important than the first two - minimal diffs are definitely helpful but not critical 3) it doesn't matter to correctness whether these unnecessary diffs are saved or discarded (though saving them will avoid unnecessary diffs the next time the file is edited with NEI)
 
 ## NEI annotations inside markdown/code cells
 
