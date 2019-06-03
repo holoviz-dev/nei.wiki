@@ -35,7 +35,7 @@ This scheme is sufficient for most notebooks but the mapping from JSON ipynb to 
 
 ## Escaping quotes
 
-**SUMMARY**: Triple quotes in a markdown block are escaped in NEI when viewed in the editor buffer by converting triple double quotes (i.e `"""`) to [full width double quotes](https://www.fileformat.info/info/unicode/char/ff02/index.htm) (i.e `＂＂＂`). These are only visible in the editor buffer and not in the markdown rendering or in the saved ipynb file (they are converted back to regular triple quotes before saving). You can also escape triple quotes in the normal way (i.e using `\"\"\"`) if required in the editor buffer.
+**SUMMARY**: Triple quotes in a markdown block are escaped in NEI when viewed in the editor buffer by converting triple double quotes (i.e `"""`) to [full width double quotes](https://www.fileformat.info/info/unicode/char/ff02/index.htm) (i.e `＂＂＂`). These are only visible in the editor buffer and not in the markdown rendering or in the saved ipynb file (they are converted back to regular triple quotes before saving). You can also escape triple quotes in the normal way (i.e using `\"\"\"`) if required in the editor buffer (to preserve valid Python syntax).
 
 ### Details and rationale
 
