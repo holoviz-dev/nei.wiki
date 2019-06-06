@@ -35,11 +35,11 @@ This scheme is sufficient for most notebooks but the mapping from JSON ipynb to 
 
 ## Escaping quotes
 
-**SUMMARY**: Triple quotes in a markdown block are escaped in NEI when viewed in the editor buffer by converting triple double quotes (i.e `"""`) to [zero width space](https://twivorite.com/) separated double quotes (i.e `"​"​"`, equivalent to the Python string `'\"\N{zero width space}\"\u200b\"'`). These are only present in the editor buffer and not in the markdown rendering or in the saved ipynb file (they are converted back to regular triple quotes before saving). You can also escape triple quotes in the normal way (i.e using `\"\"\"`) if required in the editor buffer (to preserve valid Python syntax).
+**SUMMARY**: Triple quotes in a markdown block are escaped in NEI when viewed in the editor buffer by converting triple double quotes (i.e `"""`) to [zero width space](https://twivorite.com/) separated double quotes (i.e `"​"​"`, equivalent to the Python string `'\"\N{zero width space}\"\u200b\"'`). These are only present in the editor buffer and not in the markdown rendering or in the saved ipynb file (they are converted back to regular triple quotes before saving). If you wish, you can also escape triple quotes in the normal way (i.e using `\"\"\"`) if required in the editor buffer (to preserve valid Python syntax) but you can also escape the same way NEI does it (which looks better) using `nei-insert-escaped-triple-quotes` or via the menu (NEI -> Buffer -> Insert escaped triple quotes).
 
 ### Details and rationale
 
-This approach places no restrictions on what strings you can use inside markdown cells as long as you don't use triple full-width double quotes. These characters are [fairly specialized and rarely used](https://en.wikipedia.org/wiki/Halfwidth_and_fullwidth_forms_(Unicode_block)) and the semantics of both the normal and full-width double quote are the same. The only time you are likely to ever see a diff in an ipynb file due to this conversion is if you copy/paste from the editor buffer into a notebook cell in classic notebook/jupyterlab and then save the file. In this case, the triple full width double quotes will (harmlessly) be converted into normal double quotes upon save.
+This approach places no restrictions on what strings you can use inside markdown cells. The only time you may have a problem is if you want to preserve the zero width space separated quotes in the saved markdown source. This is quite unlikely as you have no reason to use zero width space separated quotes in classic notebook as they behave and look identical to normal triple quotes in that context.
 
 
 ## NEI annotations inside markdown/code cells
